@@ -8,9 +8,10 @@
 - Java 17;
 - Spring Boot 3.5.16 (требование задания: 3.5.5 или выше);
 - сборка через Maven, в проекте есть Maven Wrapper (`./mvnw`);
-- `GET /api/text` — возвращает текст в формате `text/plain`;
-- `GET /api/numbers` — возвращает массив чисел в формате JSON;
+- `GET /api/text` — возвращает текст с номером студенческого билета в формате `text/plain`;
+- `GET /api/numbers` — возвращает номер студенческого билета и массив чисел в формате JSON;
 - в `application.yml` задано `spring.application.name: "22"` — номер студенческого билета;
+- контроллер получает его через `@Value("${spring.application.name}")` и использует в обоих ответах;
 - тесты для обоих эндпоинтов и проверка значения `spring.application.name`.
 
 ## Запуск
@@ -42,7 +43,7 @@ curl http://localhost:8080/api/text
 Ответ (`text/plain`):
 
 ```text
-Hello from Spring Boot!
+Hello from Spring Boot! Student ticket: 22
 ```
 
 ### 2. Числовой ответ
@@ -54,7 +55,7 @@ curl http://localhost:8080/api/numbers
 Ответ (`application/json`):
 
 ```json
-[1,2,3,4,5]
+{"ticket":"22","numbers":[1,2,3,4,5]}
 ```
 
 ## Конфигурация
@@ -77,8 +78,8 @@ spring:
 Проверяются:
 
 - значение `spring.application.name` равно `22`;
-- `GET /api/text` возвращает ожидаемый текст с типом `text/plain`;
-- `GET /api/numbers` возвращает массив `[1,2,3,4,5]` с типом `application/json`.
+- `GET /api/text` возвращает текст с номером `22` и типом `text/plain`;
+- `GET /api/numbers` возвращает объект с номером `22` и массивом `[1,2,3,4,5]` с типом `application/json`.
 
 ## Структура проекта
 

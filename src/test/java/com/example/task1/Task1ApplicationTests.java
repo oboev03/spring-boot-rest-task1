@@ -29,18 +29,18 @@ class Task1ApplicationTests {
     }
 
     @Test
-    void textEndpointReturnsText() throws Exception {
+    void textEndpointReturnsTextWithTicketNumber() throws Exception {
         mockMvc.perform(get("/api/text"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_PLAIN))
-                .andExpect(content().string("Hello from Spring Boot!"));
+                .andExpect(content().string("Hello from Spring Boot! Student ticket: 22"));
     }
 
     @Test
-    void numbersEndpointReturnsNumbers() throws Exception {
+    void numbersEndpointReturnsNumbersWithTicketNumber() throws Exception {
         mockMvc.perform(get("/api/numbers"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
-                .andExpect(content().json("[1,2,3,4,5]"));
+                .andExpect(content().json("{\"ticket\":\"22\",\"numbers\":[1,2,3,4,5]}"));
     }
 }
